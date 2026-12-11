@@ -323,10 +323,17 @@ function addShare(){document.querySelectorAll('.view').forEach(v=>{const sec=v.d
     let id=el.dataset.id;if(!id){id=slug(t);let n=2;while(used.has(id))id=slug(t)+'-'+n++;el.dataset.id=id}
     used.add(id);const path=sec+'/'+id;LINKS.set(path,t);
     if(!el.querySelector(':scope>.sh-btn'))el.appendChild(shareBtn(path,t))})})}
-function focusItem(){const [sec,id]=decodeURIComponent(location.hash.slice(1)).split('/');if(!id)return;
+function certView(el){document.getElementById('cv')?.remove();const o=document.createElement('div');o.id='cv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  const c=el.cloneNode(true);c.classList.remove('rv','hit');c.querySelectorAll('.rv').forEach(e=>e.classList.remove('rv'));c.removeAttribute('style');c.querySelectorAll('details').forEach(d=>d.open=true);
+  const img=c.querySelector('.th img');if(img){const a=document.createElement('a');a.href=img.getAttribute('src');a.target='_blank';img.replaceWith(a);a.appendChild(img)}
+  const s=c.querySelector(':scope>.sh-btn');if(s)s.replaceWith(shareBtn('certificates/'+el.dataset.id,el.querySelector('h3').textContent));
+  const x=document.createElement('button');x.type='button';x.className='cv-x';x.textContent='✕';x.setAttribute('aria-label','Close');
+  const close=()=>{o.remove();history.replaceState(null,'','#certificates')};x.onclick=close;o.onclick=e=>{if(e.target===o)close()};
+  o.append(x,c);document.body.appendChild(o)}
+function focusItem(){document.getElementById('cv')?.remove();const [sec,id]=decodeURIComponent(location.hash.slice(1)).split('/');if(!id)return;
   const find=()=>document.querySelector(`.view[data-v="${CSS.escape(sec)}"] [data-id="${CSS.escape(id)}"]`);
   let el=find();if(!el&&sec==='certificates'){cc='All';cq='';renderC();addShare();el=find()}
-  if(!el)return;const jump=()=>{el.classList.add('in','hit');el.scrollIntoView({block:'center',behavior:'instant'})};
+  if(!el)return;if(sec==='certificates')certView(el);const jump=()=>{el.classList.add('in','hit');el.scrollIntoView({block:'center',behavior:'instant'})};
   jump();setTimeout(jump,500);setTimeout(()=>el.classList.remove('hit'),4000)}
 function linksPage(){const box=document.getElementById('links-c');box.innerHTML='';LINKS.forEach((t,p)=>{const r=document.createElement('div');r.className='lr';
   const a=document.createElement('a');a.href='#'+p;a.textContent=t;const s=document.createElement('small');s.textContent=BASE+'#'+p;
