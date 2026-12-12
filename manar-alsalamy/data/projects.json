@@ -1,0 +1,131 @@
+[
+ {
+  "id": "heartlink-remote-patient-monitoring-system-rpms",
+  "title": "HeartLink – Remote Patient Monitoring System (RPMS)",
+  "tag": "Final Year Capstone Project · University of Basrah · Sep 2024 – May 2025",
+  "intro": "An IoT-based healthcare system enabling continuous, remote monitoring of patient vital signs. It integrates multiple biomedical sensors to track ECG, SpO₂, heart rate, body temperature, EMG, motion, and location in real time, built around Arduino UNO and MEGA microcontrollers, with NRF24L01+ PA/LNA and ESP modules for wireless transmission and OLED displays for local feedback.",
+  "points": [
+   "<b>Hardware:</b> Designed a wearable wrist-mounted device capable of measuring ECG, heart rate, SpO₂, body temperature, blood pressure, muscle activity, body weight, motion, speed, fall detection, and GPS location.",
+   "<b>Doctor's Dashboard:</b> Built an interactive web-based dashboard displaying real-time data, integrated with LED indicators and buzzer alerts for critical conditions, plus severity analysis algorithms.",
+   "<b>Connectivity:</b> Implemented wireless data transmission using Arduino microcontrollers and integrated backend for secure storage and retrieval.",
+   "<b>Emergency Module:</b> Added ISD1820 voice alert system for critical condition notifications.",
+   "RFID-based patient identification, GPS patient location tracking, and a cloud-based dashboard for healthcare providers.",
+   "<b>Testing:</b> Validated system accuracy against clinical-grade devices, showing high accuracy with minimal error margins.",
+   "Future enhancements include AI-based predictive analytics and integration with Electronic Health Records (EHRs) to support scalable digital healthcare.",
+   "<b>Impact:</b> Addresses healthcare access issues in rural and underserved areas by enabling continuous remote monitoring. Contributor: Safa."
+  ],
+  "main": true,
+  "links": null
+ },
+ {
+  "id": "keypad-controlled-robotic-arm",
+  "title": "Keypad-Controlled Robotic Arm",
+  "tag": "Embedded Systems Lab · University of Basrah · Apr 2025",
+  "intro": "Developed a robotic arm control system leveraging Dual-Tone Multi-Frequency (DTMF) signals from a 12-key phone keypad for precise, real-time control. An Arduino Uno and an MT8870 DTMF decoder interpret keypad inputs to control four servo motors: gripper, up/down, front/back, and neck.",
+  "points": [
+   "DTMF Signal Decoding: robust mapping of keypad inputs to motor movements, accurate and responsive.",
+   "Servo Motor Integration: four servos with calibrated position constraints for smooth, precise motion in picking, rotating, and resetting.",
+   "EEPROM Position Storage: saved and restored motor positions to ensure continuity after power loss.",
+   "Predefined Sequences: automated “pick sequence” mode for object grabbing and lifting.",
+   "User-Friendly Debugging: command reference and real-time feedback via the Serial Monitor.",
+   "Hardware: Arduino Uno, MT8870 DTMF Decoder, 4x Servo Motors, 12-Key Phone Keypad. Software: Arduino IDE, C++, Signal Processing, Servo Control Algorithms. Techniques: Signal Debouncing, Position Constraining, EEPROM Data Storage.",
+   "Impact: demonstrates the ability to design embedded systems integrating hardware and software for practical applications, repurposing everyday devices like a phone keypad into cost-effective, versatile robotics control. Applications: remote-controlled operations, educational robotics kits, and automation systems. Contributors: Maryam, Safa and 1 other."
+  ],
+  "main": false,
+  "links": null
+ },
+ {
+  "id": "tigris-project",
+  "title": "Tigris Project",
+  "tag": "Basrah Gas Company · Aug 2024 – Sep 2024",
+  "intro": "This project represents not only a major technological milestone for the company but also a defining part of my professional journey.",
+  "points": [
+   "Throughout the project, Mr. Hisham provided extensive guidance and mentorship. He explained the project's objectives and structure in great detail, walking us step by step through the full operational plan from the initial setup and planning stages, all the way to the final implementation and deployment phases. His methodical and practical teaching approach allowed us to deeply understand how large-scale industrial IT systems are designed, built, and maintained.",
+   "We were actively involved in the technical development and construction of the project. Under his supervision, we worked directly on the operating system configuration, performing tasks step by step across multiple computers. We contributed to setting up and preparing many of the computers used in the project's infrastructure, ensuring that each system was properly installed, secured, and integrated into the network environment.",
+   "Mr. Hisham also provided valuable insights into the evolution of BGC IT systems, explaining how they operated during the period when Shell was a shareholder in BGC, how the systems have since changed, and what new technologies were introduced. He demonstrated how these modern technologies function, how they improved efficiency and performance, and the key differences compared to the previous setup. We also learned about the technical challenges and operational issues employees used to face in the past, how those problems were systematically identified and resolved, and how the new system became more secure, reliable, and user-friendly as a result.",
+   "Participating in the project gave me not only technical knowledge but also a deeper appreciation for structured project management, teamwork, and continuous improvement. It was a remarkable opportunity to witness and contribute to a project that plays a critical role in the digital transformation of BGC. Skills: Operating Systems, Windows. Contributors: Husham, Maryam and 1 other."
+  ],
+  "main": false,
+  "links": null
+ },
+ {
+  "id": "ai-prompt-engineering-moonwhale",
+  "title": "AI Prompt Engineering | MoonWhale",
+  "tag": "MoonWhale · Promptaat Platform · Mar – Jun 2025",
+  "intro": "",
+  "points": [
+   "Pioneering AI Research: selected before graduation to work on the high-profile Promptaat Platform Project, focusing on the development of foundational prompt libraries for Generative AI.",
+   "Core Technical Development: authored, edited, and refined complex linguistic prompts, focusing on output precision and cross-platform consistency.",
+   "Quality Performance Audits: conducted rigorous quality reviews of Large Language Model (LLM) responses to maintain the highest standard for the Promptaat database."
+  ],
+  "main": false,
+  "links": [
+   [
+    "Promptaat",
+    "https://www.promptaat.com/en"
+   ]
+  ]
+ },
+ {
+  "id": "introduction-to-notebook-projects",
+  "title": "Introduction to Notebook Projects",
+  "tag": "DataCamp · Jul 2025",
+  "intro": "A notebook is a document for keeping and running code, including SQL, R & Python. This introductory project focused on SQL: developing a notebook to execute and document data workflows, with hands-on SQL query structuring, data retrieval, and results visualization. Skills: Microsoft SQL Server, SQL.",
+  "points": [],
+  "main": false,
+  "links": [
+   [
+    "GitHub",
+    "https://github.com/opxmz/FIRST-SQL-PROJECT"
+   ]
+  ]
+ },
+ {
+  "id": "analyzing-students-mental-health",
+  "title": "Analyzing Students' Mental Health",
+  "tag": "DataCamp · Jul 2025 · SQL, PostgreSQL, Data Cleaning, Data Analysis, Data Visualization",
+  "intro": "Used SQL to explore and analyze a dataset on students' mental health, uncovering how factors such as age, gender, academic pressure, and social support affect well-being.",
+  "points": [
+   "Cleaned and preprocessed raw data using SQL queries.",
+   "Performed exploratory data analysis (EDA) to identify patterns and trends related to stress, anxiety, and depression levels among students.",
+   "Created SQL views and queries to extract insights: correlation between academic workload and mental health, gender-based differences in reported stress levels, and common mental health issues across age groups.",
+   "This project strengthened my SQL skills and reinforced the importance of data-driven approaches in addressing mental health challenges in educational environments."
+  ],
+  "main": false,
+  "links": [
+   [
+    "GitHub",
+    "https://github.com/opxmz/Project-Analyzing-Students-Mental-Health"
+   ]
+  ]
+ },
+ {
+  "id": "4-4-4-led-cube",
+  "title": "4×4×4 LED Cube",
+  "tag": "Personal Project · University of Basrah · Jan 2024",
+  "intro": "An interactive 3D LED lighting system driven by Arduino Nano.",
+  "points": [
+   "<b>Design:</b> Assembled 64 LEDs into a cube structure mounted on a custom 3D-printed base with acrylic enclosure.",
+   "<b>Programming:</b> Created custom animations and lighting patterns with precise timing sequences.",
+   "<b>Quality Control:</b> Conducted pre-assembly LED testing to ensure uniform brightness and performance.",
+   "<b>Community Engagement:</b> Documented and shared build process online, incorporating feedback into updated design iterations."
+  ],
+  "main": false,
+  "links": null
+ },
+ {
+  "id": "transistor-based-nor-gate-logic-circuit",
+  "title": "Transistor-Based NOR Gate Logic Circuit",
+  "tag": "Digital Electronics Lab · University of Basrah · December 2023",
+  "intro": "",
+  "points": [
+   "Objective: design and implement a fundamental NOR gate logic circuit using discrete semiconductor components to demonstrate basic Boolean algebraic operations.",
+   "Circuit Topology: engineered using a dual-transistor configuration (parallel collector-emitter arrangement) and current-limiting resistors.",
+   "Logic Execution: validated the NOR truth table where the output (LED) remains active only during the (0,0) input state and deactivates for (0,1), (1,0), and (1,1).",
+   "Hardware Integration: tactile switches for input signaling, NPN transistors for switching logic, and ground-plane protection for the LED indicator.",
+   "Stack: Discrete Transistors, Resistors, Breadboard Prototyping, Digital Logic Theory. Contributor: Mariam."
+  ],
+  "main": false,
+  "links": null
+ }
+]
