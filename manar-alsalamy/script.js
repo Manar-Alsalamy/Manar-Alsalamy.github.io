@@ -382,7 +382,7 @@ order.forEach(s=>{const l=groups.get(s);if(!l||!l.length)return;const name=(V0.f
   gr.appendChild(d)});
 sec.querySelector('#ad-prev').onclick=()=>{save();location.hash='#home';location.reload()};
 sec.querySelector('#ad-copy').onclick=function(){const t=out();const b=this;const ok=()=>toast('تم نسخ الملف');navigator.clipboard?navigator.clipboard.writeText(t).then(ok,()=>{sec.querySelector('.ad-how').open=true;sec.querySelector('#ad-json').select()}):(sec.querySelector('.ad-how').open=true)};
-sec.querySelector('#ad-dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out()],{type:'application/json'}));a.download='visibility.json';document.body.appendChild(a);a.click();a.remove();sec.querySelector('.ad-how').open=true};
+sec.querySelector('#ad-dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out()],{type:'application/json'}));a.download='visibility.json';document.body.appendChild(a);a.click();a.remove();const w=sec.querySelector('.ad-how');w.open=true;toast('إذا ما نزل الملف، انسخي النص من المربع تحت');w.scrollIntoView({block:'center'})};
 sec.querySelector('#ad-reset').onclick=()=>{try{localStorage.removeItem('vis-draft')}catch(e){}location.hash='#admin';location.reload()};
 stat();go();
 if(DRAFT){const p=document.createElement('div');p.className='ad-pill';p.innerHTML='معاينة مسودة غير منشورة · <a href="#admin">لوحة التحكم</a>';document.body.appendChild(p)}
