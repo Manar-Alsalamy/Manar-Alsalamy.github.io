@@ -2,6 +2,13 @@
 const DATA={};
 try{await Promise.all(['experience','education','projects','certificates','internships','volunteer'].map(async n=>{const r=await fetch(`data/${n}.json`);if(!r.ok)throw new Error(n);DATA[n]=await r.json()}))}
 catch(e){document.querySelector('main').innerHTML='<p>Could not load the data files. Open the site through GitHub Pages or a local server.</p>';return}
+let VIS={pages:[],items:[]},DRAFT=false;
+try{const r=await fetch('data/visibility.json?'+Date.now());if(r.ok)VIS=await r.json()}catch(e){}
+try{const d=localStorage.getItem('vis-draft');if(d){VIS=JSON.parse(d);DRAFT=true}}catch(e){}
+VIS.pages=VIS.pages||[];VIS.items=VIS.items||[];
+const HID_P=new Set(VIS.pages),HID_I=new Set(VIS.items),ALLJ=[];
+const MAP={experience:'experience',volunteer:'experience',internships:'training',education:'education',projects:'projects',certificates:'certificates'};
+for(const k in MAP){ALLJ.push(...DATA[k].map(r=>[MAP[k]+'/'+r.id,r.title||r.t||r.id]));DATA[k]=DATA[k].filter(r=>!HID_I.has(MAP[k]+'/'+r.id))}
 
 const $=i=>document.getElementById(i+'-c');
 const U=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
@@ -48,6 +55,7 @@ $('about').innerHTML="<h3 style=\"font-size:22px\">Computer Engineer · Industri
 $('experience').innerHTML=DATA.experience.map(r=>[r.title,r.org,r.period,r.points,r.id]).map(x=>job(...x)).join('');
 $('founder').innerHTML=job("Founder","Rifqa Company","May 2024 – Present<br>Company owner",[]);
 const root=document.documentElement,V=[['home','Home'],['competencies','Competencies'],['experience','Experience'],['training','Training'],['education','Education'],['projects','Projects'],['skills','Skills'],['certificates','Certificates'],['credentials','Talks'],['recommendations','Recommendations'],['founder','Founder'],['contact','Contact']],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V0=V.map(v=>v.slice());V.splice(0,V.length,...V.filter(v=>v[0]==='home'||!HID_P.has(v[0])));
 const nav=document.getElementById('nav');nav.innerHTML=V.map(v=>`<a href="#${v[0]}" data-n="${v[0]}">${v[1]}</a>`).join('');
 const cd={competencies:'Core competencies and professional expertise',recommendations:'8 LinkedIn recommendations',experience:'Ratawi GPP, CPECC, Nas Al-Iraq',founder:'Rifqa Company, company owner since May 2024',training:'BGC, Zain, ENFIELD, McKinsey',education:'B.Sc. Computer Engineering + Mini MBA',projects:'HeartLink, Tigris, robotic arm, SQL, electronics',skills:'Data, IT, AI, embedded and industrial',certificates:'Credential links and thumbnails',credentials:'Talks and presentations',contact:'Email, LinkedIn, references'};
 document.getElementById('cards').innerHTML=V.slice(1).map((v,i)=>`<a class="card" href="#${v[0]}"><b>0${i+1}</b><h3>${v[1]}</h3><p>${cd[v[0]]}</p><em>→</em></a>`).join('');
@@ -151,7 +159,7 @@ v.querySelector('h2').insertAdjacentHTML('afterend',`<div class="sum"><p>${t}</p
 const s=v.querySelector('.sum');s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=els[+b.dataset.i][1];t.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});t.classList.remove('pulse');void t.offsetWidth;t.classList.add('pulse')})});
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.06});
 const SEL='.job,.proj article,.skills>div,.facts>div,.cols li,details,.refs>div,.card,.stats>div,.lp';
-function go(){let h=location.hash.slice(1).split('/')[0];if(h!=='links'&&!V.some(v=>v[0]===h))h='home';
+function go(){let h=location.hash.slice(1).split('/')[0];if(h!=='links'&&!(h==='admin'&&document.querySelector('[data-v=admin]'))&&!V.some(v=>v[0]===h))h='home';
 document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===h));
 nav.querySelectorAll('a').forEach(a=>{const on=a.dataset.n===h;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
 scrollTo(0,0);const v=document.querySelector('.view.on');
@@ -311,12 +319,12 @@ function shareBtn(path,label){const b=document.createElement('button');b.type='b
   const cp=()=>copy(url);
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:label,url}).catch(err=>{if(err.name!=='AbortError')cp()});else cp()};return b}
 const ITEMS='.cgx>div,.job,.proj article,.cert,.skills>div,.facts>div,.cols li,.pr,.rc,.refs>div';
-function addShare(){document.querySelectorAll('.view').forEach(v=>{const sec=v.dataset.v;if(sec==='links')return;
+function addShare(){document.querySelectorAll('.view').forEach(v=>{const sec=v.dataset.v;if(sec==='links'||sec==='admin')return;
   if(sec!=='home'){const h=v.querySelector('h2');if(h){if(!h.nextElementSibling?.classList.contains('sh-btn'))h.after(shareBtn(sec,sec));LINKS.set(sec,sec.toUpperCase())}}
   const used=new Set();v.querySelectorAll(ITEMS).forEach(el=>{
     const t=(el.querySelector('h3,b,strong')||el).textContent.trim().slice(0,120);
     let id=el.dataset.id;if(!id){id=slug(t);let n=2;while(used.has(id))id=slug(t)+'-'+n++;el.dataset.id=id}
-    used.add(id);const path=sec+'/'+id;LINKS.set(path,t);
+    used.add(id);const path=sec+'/'+id;LINKS.set(path,t);if(HID_I.has(path))el.classList.add('vis-off');
     if(!el.querySelector(':scope>.sh-btn'))el.appendChild(shareBtn(path,t))})})}
 function certView(el){document.getElementById('cv')?.remove();const o=document.createElement('div');o.id='cv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   const c=el.cloneNode(true);c.classList.remove('rv','hit');c.querySelectorAll('.rv').forEach(e=>e.classList.remove('rv'));c.removeAttribute('style');c.querySelectorAll('details').forEach(d=>d.open=true);
@@ -330,7 +338,7 @@ function focusItem(){document.getElementById('cv')?.remove();const [sec,id]=deco
   let el=find();if(!el&&sec==='certificates'){cc='All';cq='';renderC();addShare();el=find()}
   if(!el)return;if(sec==='certificates')certView(el);const jump=()=>{el.classList.add('in','hit');el.scrollIntoView({block:'center',behavior:'instant'})};
   jump();setTimeout(jump,500);setTimeout(()=>el.classList.remove('hit'),4000)}
-function linksPage(){const box=document.getElementById('links-c');box.innerHTML='';LINKS.forEach((t,p)=>{const r=document.createElement('div');r.className='lr';
+function linksPage(){const box=document.getElementById('links-c');box.innerHTML='';LINKS.forEach((t,p)=>{if(HID_I.has(p)||HID_P.has(p.split('/')[0]))return;const r=document.createElement('div');r.className='lr';
   const a=document.createElement('a');a.href='#'+p;a.textContent=t;const s=document.createElement('small');s.textContent=BASE+'#'+p;
   const d=document.createElement('div');d.append(a,s);r.append(d,shareBtn(p,t));box.appendChild(r)})}
 addShare();linksPage();
@@ -339,4 +347,45 @@ document.querySelector('[data-id=overview]>h2').after(shareBtn('home/overview','
 new MutationObserver(()=>addShare()).observe(document.querySelector('main'),{childList:true,subtree:true});
 addEventListener('hashchange',focusItem);focusItem();
 
+;
+/* ===== Control panel (#admin) ===== */
+(function(){
+const main=document.querySelector('main');
+const sec=document.createElement('section');sec.className='view';sec.dataset.v='admin';main.appendChild(sec);
+const cur={pages:new Set(VIS.pages),items:new Set(VIS.items)};
+const titles=new Map(),groups=new Map();
+const add=(p,t)=>{if(titles.has(p))return;titles.set(p,t);const s=p.split('/')[0];if(!groups.has(s))groups.set(s,[]);groups.get(s).push(p)};
+ALLJ.forEach(r=>add(r[0],r[1]));
+LINKS.forEach((t,p)=>{if(p.includes('/')&&!p.startsWith('links'))add(p,t)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const out=()=>JSON.stringify({pages:[...cur.pages].sort(),items:[...cur.items].sort()},null,1);
+const save=()=>{try{localStorage.setItem('vis-draft',out())}catch(e){}stat()};
+function stat(){const n=cur.pages.size+cur.items.size;document.getElementById('ad-stat').textContent=n?`المخفي حالياً: ${cur.pages.size} صفحة و${cur.items.size} عنصر. التغييرات محفوظة كمسودة بهذا المتصفح.`:'كل شيء ظاهر حالياً.';
+  document.getElementById('ad-json').value=out();
+  groups.forEach((l,s)=>{const c=document.querySelector(`[data-cnt="${s}"]`);if(c)c.textContent=l.filter(p=>cur.items.has(p)).length?`(مخفي ${l.filter(p=>cur.items.has(p)).length})`:''})}
+const sw=(key,on,cb,label)=>{const l=document.createElement('label');l.className='ad-row';l.innerHTML=`<input type="checkbox" ${on?'checked':''}><span class="ad-sw"></span><bdi>${esc(label)}</bdi>`;l.firstChild.onchange=e=>{cb(e.target.checked);save()};return l};
+let h=`<h2>لوحة التحكم</h2><div class="ad-box" dir="rtl"><p>هنا تختارين شنو يظهر بالموقع وشنو ينخفي، بدون ما تمسحين شي. اضغطي على المفتاح لإظهار أو إخفاء العنصر. تتحفظ التغييرات تلقائياً كمسودة بهذا المتصفح، ولا يشوفها الزوار إلا بعد ما تنشرين الملف.</p><p id="ad-stat"></p>
+<div class="ad-bar"><button class="ad-b" id="ad-prev">معاينة الموقع</button><button class="ad-b" id="ad-copy">نسخ visibility.json</button><button class="ad-b" id="ad-dl">تنزيل visibility.json</button><button class="ad-b ad-g" id="ad-reset">رجوع للنسخة المنشورة</button></div>
+<details class="ad-how"><summary>كيف أنشر التغييرات؟</summary><ol><li>اضغطي "تنزيل visibility.json" (أو انسخي النص من الأسفل).</li><li>ارفعيه بالـ repository داخل مجلد <b dir="ltr">data</b> وبنفس الاسم، واستبدلي القديم.</li><li>بعد دقيقتين يتحدث الموقع للجميع. بعدها اضغطي "رجوع للنسخة المنشورة" حتى تشيلين المسودة من متصفحج.</li></ol><textarea id="ad-json" readonly dir="ltr" rows="6"></textarea></details></div>
+<h3 class="ad-h" dir="rtl">الصفحات</h3><div class="ad-box" id="ad-pages" dir="rtl"></div><h3 class="ad-h" dir="rtl">محتوى كل صفحة</h3><div id="ad-groups" dir="rtl"></div>`;
+sec.innerHTML=h;
+const pg=sec.querySelector('#ad-pages');
+V0.forEach(v=>{if(v[0]==='home'){const l=document.createElement('label');l.className='ad-row ad-off';l.innerHTML=`<input type="checkbox" checked disabled><span class="ad-sw"></span><bdi>Home (دائماً ظاهرة)</bdi>`;pg.appendChild(l);return}
+  pg.appendChild(sw(v[0],!cur.pages.has(v[0]),on=>on?cur.pages.delete(v[0]):cur.pages.add(v[0]),v[1]))});
+const gr=sec.querySelector('#ad-groups');
+const order=['home',...V0.map(v=>v[0]).filter(x=>x!=='home')];
+order.forEach(s=>{const l=groups.get(s);if(!l||!l.length)return;const name=(V0.find(v=>v[0]===s)||[s,s])[1];
+  const d=document.createElement('details');d.className='ad-box';d.innerHTML=`<summary>${esc(name)} · ${l.length} <span data-cnt="${s}"></span></summary><div class="ad-tools"><input type="search" placeholder="بحث..." dir="auto"><button class="ad-b ad-s" data-a="show">إظهار الكل</button><button class="ad-b ad-s" data-a="hide">إخفاء الكل</button></div><div class="ad-list"></div>`;
+  const box=d.querySelector('.ad-list');const rows=l.map(p=>{const r=sw(p,!cur.items.has(p),on=>on?cur.items.delete(p):cur.items.add(p),titles.get(p));r.dataset.t=titles.get(p).toLowerCase();box.appendChild(r);return [p,r]});
+  d.querySelector('input').oninput=e=>{const q=e.target.value.toLowerCase();rows.forEach(([p,r])=>r.style.display=r.dataset.t.includes(q)?'':'none')};
+  d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const hide=b.dataset.a==='hide';rows.forEach(([p,r])=>{if(r.style.display==='none')return;hide?cur.items.add(p):cur.items.delete(p);r.querySelector('input').checked=!hide});save()});
+  gr.appendChild(d)});
+sec.querySelector('#ad-prev').onclick=()=>{save();location.hash='#home';location.reload()};
+sec.querySelector('#ad-copy').onclick=function(){const t=out();const b=this;const ok=()=>toast('تم نسخ الملف');navigator.clipboard?navigator.clipboard.writeText(t).then(ok,()=>{sec.querySelector('.ad-how').open=true;sec.querySelector('#ad-json').select()}):(sec.querySelector('.ad-how').open=true)};
+sec.querySelector('#ad-dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out()],{type:'application/json'}));a.download='visibility.json';document.body.appendChild(a);a.click();a.remove();const w=sec.querySelector('.ad-how');w.open=true;toast('إذا ما نزل الملف، انسخي النص من المربع تحت');w.scrollIntoView({block:'center'})};
+sec.querySelector('#ad-reset').onclick=()=>{try{localStorage.removeItem('vis-draft')}catch(e){}location.hash='#admin';location.reload()};
+stat();go();
+if(DRAFT){const p=document.createElement('div');p.className='ad-pill';p.innerHTML='معاينة مسودة غير منشورة · <a href="#admin">لوحة التحكم</a>';document.body.appendChild(p)}
 })();
+
+})().catch(e=>console.error("PORTFOLIO",e&&e.stack||e));
